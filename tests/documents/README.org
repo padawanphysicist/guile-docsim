@@ -1,0 +1,61 @@
+#+title: Test Documents & Queries
+
+This directory contains a set of 10 test documents created to evaluate
+the vector space model implementation.
+
+* Document Index
+
+1. doc1.txt :: Space Exploration (Apollo missions, astronauts, Moon landing).
+2. doc2.txt :: Deep Sea & Oceanography (submarines, marine biology, Mariana Trench).
+3. doc3.txt :: Machine Learning & AI (neural networks, optimization algorithms, training).
+4. doc4.txt :: Culinary Arts & Baking (sourdough bread, fermentation, yeast).
+5. doc5.txt :: Quantum Physics (wave-particle duality, Schrödinger's cat, entanglement).
+6. doc6.txt :: Financial Markets & Investment (stock market, inflation, portfolios).
+7. doc7.txt :: Data Science & Database Management (big data, SQL queries, data pipelines).
+8. doc8.txt :: Renewable Energy & Climate Change (solar panels, wind turbines, mitigation).
+9. doc9.txt :: Organic Gardening & Soil (compost, crop yield, nutrients).
+10. doc10.txt :: Software Engineering (git version control, agile methodology, unit testing).
+
+* Suggested Queries
+** Exact Single-Keyword Queries
+
+Tests basic indexing, vocabulary building, and direct word matches.
+
+*** *Query:* ="quantum"=
+
+- *Expected Match:* Should highly rank =doc5.txt= (contains "quantum" twice).
+
+*** *Query:* ="astronauts"=
+
+- *Expected Match:* Should rank =doc1.txt= first.
+
+** Multi-Word and Cross-Topic Queries
+
+Tests cosine similarity computation across multiple terms.
+
+*** *Query:* ="artificial neural networks and machine learning"=
+
+- *Expected Match:* Should rank =doc3.txt= first, as it contains multiple matching tokens.
+
+*** *Query:* ="energy solar wind"=
+
+- *Expected Match:* Should rank =doc8.txt= first.
+
+** Overlapping Terms & Distractors
+
+Tests Inverse Document Frequency (IDF) weighting. Terms that appear
+across multiple documents (like "data") should weigh less than more
+specific terms (like "science").
+
+*** *Query:* ="data science analysis"=
+
+- *Expected Match:* Should rank =doc7.txt= (contains "Data science",
+  "analysis") higher than =doc3.txt= (contains "data").
+
+** Stop-Word Influence
+
+Tests if your pre-processing module filters common noise words.
+
+*** *Query:* ="the of on to"=
+
+- *Expected Match:* If stop-word filtering is enabled, this query should return no matches (or very low/equal scores).

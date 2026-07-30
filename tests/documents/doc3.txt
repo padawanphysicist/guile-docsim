@@ -1,0 +1,1 @@
+Machine learning models, particularly deep artificial neural networks, require vast amounts of data for training. Artificial intelligence research focuses on optimization algorithms and representation learning.

@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+
+exec guile -c '(use-modules (docsim cli)) (cli (command-line))' "$@"

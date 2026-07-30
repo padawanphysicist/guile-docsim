@@ -1,0 +1,6 @@
+@node Top
+@top Título do Seu Documento
+
+Este é o documento de apresentação / introdução.
+
+@include api/index.texi

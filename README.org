@@ -1,1 +1,25 @@
-#+title: docsim
+#+title: guile-docsim
+
+* Summary
+
+A local, in-memory search tool written in [[https://www.gnu.org/software/guile/][Guile Scheme]]. Query and compare your text documents from the terminal, with results ranked by textual similarity:
+#+begin_src bash
+$ docsim "search query" notes/
+0.4720  notes/doc1.md
+0.1230  notes/doc2.txt
+0.0000  notes/doc3.txt
+#+end_src
+
+* Runtime Dependencies
+
+- [[https://www.gnu.org/software/guile/][GNU Guile]] (version 3.0)
+
+* Development Dependencies
+
+- [[https://codeberg.org/luis-felipe/guile-proba/][Guile Probá]] :: for unit testing
+- [[https://codeberg.org/luis-felipe/guile-documenta][Guile Documentá]] :: for generating documentation
+- [[https://codeberg.org/jjba23/scriba][Guile Scriba]] :: for structured logging
+
+* Contributing
+
+=guile-docsim= is in a very early phase. Please feel free to report issues or suggest improvements!

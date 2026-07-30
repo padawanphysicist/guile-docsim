@@ -1,0 +1,1 @@
+Modern software engineering practices include version control with git, agile development methodology, and automated unit testing to ensure code quality.

@@ -1,0 +1,1 @@
+Data science combines statistical analysis and database management to extract insights from big data. Writing optimized SQL queries is essential for data mining and data pipelines.
