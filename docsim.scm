@@ -22,10 +22,10 @@
      (method git-fetch)
      (uri (git-reference
            (url "https://codeberg.org/padawanphysicist/guile-docsim/")
-           (commit "release/v0.1.0-beta")))     
+           (commit "1e24d2400a75eb7f88697f54b9b0919400ec26bd")))
      (file-name (git-file-name name version))
      (sha256
-      (base32 "0v6bagsy4j6yznrld2dr6n9kvwvwwr1pgrbrcmiwz89qgqh3fdkc"))))
+      (base32 "1zl7qv7rdqawqq723irsf2k2n0a59qy171xzzydwzx7jpl1g4ssx"))))
 
    (build-system gnu-build-system)
    (arguments
