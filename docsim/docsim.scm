@@ -25,21 +25,20 @@
          (query-tokens (tokenize query stoplist))
          (ndocs (length docs))
          (count 0))
-    (log-info s "[~a] Starting `compute-scores' for query: \"~a\" in ~a documents~%" 
-              current-module-name query ndocs)
-    (log-info s "[~a] Search paths: ~a~%" 
-              current-module-name paths)
+    (log-debug s "Starting `compute-scores' for query: \"~a\" in ~a documents~%" 
+              query ndocs)
+    (log-debug s "Search paths: ~a~%" paths)
     (if (null? docs)
         (begin ;; Alert: empty corpus
-          (log-warning s "[~a] No document found in given paths." current-module-name)
+          (log-warning s "No document found in given paths.")
           '())
         (let* (;; Passo A: Carregar e Tokenizar todos os documentos do corpus
-               (_ (log-debug s "[~a] Loading e tokenizing corpus..." current-module-name))
+               (_ (log-debug s "Loading e tokenizing corpus..."))
                (corpus-tokens (map (lambda (file) 
 				     (tokenize (read-file-content file) stoplist))
 			           docs))
                ;; Passo B: Construir mapa de IDFs UMA UNICA VEZ em O(N_total)
-               (_ (log-debug s "[~a] Building IDF table..." current-module-name))
+               (_ (log-debug s "Building IDF table..."))
                (idf-table (build-idf-table corpus-tokens))
                ;; Passo C: Comparar Query contra todos os documentos em O(Q + D) por arquivo
                (scores
@@ -53,8 +52,8 @@
                (sorted-scores (sort filtered-scores
                                     (lambda (x y) (> (cdr x) (cdr y))))))
           ;; Final results and metrics
-          (log-info s "[~a] Search concluded. ~a/~a documents with positive score.~%" 
-                    current-module-name (length filtered-scores) ndocs)
+          (log-debug s "Search concluded. ~a/~a documents with positive score.~%"
+                     (length filtered-scores) ndocs)
           sorted-scores))))
 
 (define (print-alist alist)
