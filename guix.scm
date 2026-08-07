@@ -45,7 +45,7 @@
           pkg-config
           guile-3.0))
    (inputs
-    (list guile-3.0))
+    (list guile-3.0 guile-scriba))
    (synopsis "Command-line tool for searching and comparing text documents.")
    (description "Information retrieval tool, with results ranked by textual similarity.")
    (home-page "https://codeberg.org/padawanphysicist/guile-docsim/")
